@@ -16,7 +16,7 @@
     "lint:ts": "tsc --noEmit",
     "lint:templates": "find src/server/templates -name '*.ejs' | xargs -I{} ejslint {}",
     "lint:docker": "docker run --rm -v \"$(pwd):/work\" -w /work hadolint/hadolint hadolint Dockerfile",
-    "lint:js": "eslint .",
+    "lint:js": "oxlint",
     "screenshot": "node scripts/screenshot.mjs"
   },
   "dependencies": {
@@ -32,7 +32,6 @@
     "rss-parser": "^3.13.0"
   },
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
     "@types/better-sqlite3": "^9.6.0",
     "@types/ejs": "^3.1.5",
     "@types/express": "^5.0.6",
@@ -41,12 +40,10 @@
     "@types/supertest": "^7.2.1",
     "@vitest/coverage-v8": "^5.1.0",
     "ejs-lint": "^2.0.1",
-    "eslint": "^10.15.0",
-    "globals": "^17.14.0",
+    "oxlint": "^1.95.0",
     "playwright": "^1.65.1",
     "supertest": "^7.3.2",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.74.0",
     "vitest": "^5.1.1"
   }
 }
