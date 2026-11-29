@@ -1,0 +1,21 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["eslint", "typescript", "oxc"],
+  "categories": {
+    "correctness": "error"
+  },
+  "env": {
+    "es2024": true
+  },
+  "ignorePatterns": ["dist/**", "data/**", "coverage/**", "node_modules/**"],
+  "overrides": [
+    {
+      "files": ["src/server/public/**/*.js"],
+      "env": { "browser": true }
+    },
+    {
+      "files": ["src/**/*.ts", "tests/**/*.ts", "scripts/**/*.{js,mjs,cjs}"],
+      "env": { "node": true }
+    }
+  ]
+}
