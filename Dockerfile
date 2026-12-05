@@ -38,8 +38,9 @@ USER narratio
 EXPOSE 3000
 
 # Built into the image so it also applies outside this repo's compose.yaml.
-# wget is busybox's, already in the alpine base.
+# wget is busybox's, already in the alpine base. Exec form (hadolint DL3025)
+# with an explicit sh -c so ${PORT} is still expanded at check time.
 HEALTHCHECK --interval=15s --timeout=5s --start-period=10s --retries=3 \
-  CMD wget -qO /dev/null "http://127.0.0.1:${PORT:-3000}/" || exit 1
+  CMD ["sh", "-c", "wget -qO /dev/null \"http://127.0.0.1:${PORT:-3000}/\" || exit 1"]
 
 CMD ["./docker-entrypoint.sh"]
