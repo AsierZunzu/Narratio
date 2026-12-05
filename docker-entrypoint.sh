@@ -1,6 +1,8 @@
 #!/bin/sh
 set -e
 
+# The only place FORCE_RESET is read: the reset has to finish before the
+# server opens the database.
 if [ "${FORCE_RESET}" = "true" ]; then
   node dist/worker/index.js --force-reset
 fi

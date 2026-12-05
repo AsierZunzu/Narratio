@@ -152,9 +152,9 @@ async function main(): Promise<void> {
     handleForceReset();
     process.exit(0);
   }
-  if (process.env['FORCE_RESET'] === 'true') {
-    handleForceReset();
-  }
+  // FORCE_RESET is handled by docker-entrypoint.sh, before the server starts.
+  // Resetting here would delete the database the already-running server holds
+  // open, leaving the two processes on different files.
   if (regenAudio) {
     handleRegenAudio();
     process.exit(0);

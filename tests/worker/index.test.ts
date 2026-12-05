@@ -269,12 +269,14 @@ describe('worker main — --force-reset', () => {
 });
 
 describe('worker main — FORCE_RESET env var', () => {
-  it('runs handleForceReset but continues normal startup', async () => {
+  it('is ignored: the entrypoint resets before the server starts', async () => {
     process.env['FORCE_RESET'] = 'true';
-    mocks.fs.existsSync.mockReturnValue(false);
+    mocks.fs.existsSync.mockReturnValue(true);
     await runWorker();
-    expect(mocks.db.resetDb).toHaveBeenCalled();
-    // Continues into normal startup — closeDb is called at the end
+    expect(mocks.db.resetDb).not.toHaveBeenCalled();
+    expect(mocks.fs.unlinkSync).not.toHaveBeenCalled();
+    expect(mocks.fs.rmSync).not.toHaveBeenCalled();
+    // Normal startup still runs — closeDb is called at the end
     expect(mocks.db.closeDb).toHaveBeenCalled();
   });
 });
