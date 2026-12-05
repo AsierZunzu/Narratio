@@ -22,12 +22,6 @@ services:
       - "${PORT:-3000}:3000"
     volumes:
       - ./data/app:/app/data
-    healthcheck:
-      test: ["CMD-SHELL", "wget -qO- http://localhost:3000/ > /dev/null"]
-      interval: 15s
-      timeout: 5s
-      retries: 3
-      start_period: 10s
     depends_on:
       tts-english:
         condition: service_healthy

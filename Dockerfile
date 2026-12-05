@@ -37,4 +37,9 @@ USER narratio
 
 EXPOSE 3000
 
+# Built into the image so it also applies outside this repo's compose.yaml.
+# wget is busybox's, already in the alpine base.
+HEALTHCHECK --interval=15s --timeout=5s --start-period=10s --retries=3 \
+  CMD wget -qO /dev/null "http://127.0.0.1:${PORT:-3000}/" || exit 1
+
 CMD ["./docker-entrypoint.sh"]
