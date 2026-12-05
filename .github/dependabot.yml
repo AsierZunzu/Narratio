@@ -15,3 +15,16 @@ updates:
       day: saturday
       time: "10:00"
       timezone: Europe/Madrid
+
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: saturday
+      time: "10:00"
+      timezone: Europe/Madrid
+    ignore:
+      # A Node major also changes node-version in ci.yml, and both stages have
+      # to move together. Bump by hand.
+      - dependency-name: "node"
+        update-types: ["version-update:semver-major"]
